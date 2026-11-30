@@ -1,5 +1,5 @@
 ---
-last_commit_released: d1fd751ad062179d661b7cb3c4f1647307633716
+last_commit_released: 3cb9e0f97bbc1eb50d801bab23f0868b2eaec564
 include:
   - ../../Directory.Build.props
 depends_on:
@@ -13,6 +13,18 @@ updaters:
 # Changelog
 
 This changelog is generated from conventional commits by [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
+
+## 0.2.0 - 2026-11-30
+
+### ⚡ Performance Improvements
+
+* *(persistence)* Guard PersistFrames decode length overflow, optimize positioned journal replay, and bump Ranvier to 0.2.7 (#17) ([3cb9e0f](https://github.com/ranvier-org/Ranvier.Persistence/commit/3cb9e0f97bbc1eb50d801bab23f0868b2eaec564))
+
+### 🔗 Dependencies
+
+* `src/Ranvier.Persistence` updated to 0.2.0
+
+<strong><small>[View changes on Github](https://github.com/ranvier-org/Ranvier.Persistence/compare/d1fd751ad062179d661b7cb3c4f1647307633716..3cb9e0f97bbc1eb50d801bab23f0868b2eaec564)</small></strong>
 
 ## 0.1.3 - 2026-11-23
 
