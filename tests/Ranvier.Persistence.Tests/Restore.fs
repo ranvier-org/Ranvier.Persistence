@@ -178,6 +178,25 @@ let private sourceTests =
                 do! expectLoadFailure "status" (DecodeFailed "malformed frame at offset 0") (load store sourceKeys)
             }
 
+            testCaseAsync "source frame lengths are bounded by the remaining payload"
+            <| async {
+                let store = MemoryStateStore () :> IStateStore
+
+                for payload, offset in [ "2147483647:", 0; "5:ready2:7", 7 ] do
+                    do!
+                        store.SaveMany [ record "status" 1 payload ]
+                        |> Async.AwaitTask
+
+                    do! expectLoadFailure "status" (DecodeFailed ("malformed frame at offset " + string offset)) (load store sourceKeys)
+
+                do!
+                    store.SaveMany [ record "status" 1 "6:failed0:" ]
+                    |> Async.AwaitTask
+
+                let! restored = reload store
+                Expect.equal restored "persisted failure " "an empty final frame fits exactly"
+            }
+
             testCaseAsync "DiscardUndecodable restores a malformed status record as pending"
             <| async {
                 let store = MemoryStateStore () :> IStateStore
@@ -231,7 +250,7 @@ let private recorded (store: IStateStore) (run: Graph -> Signal<int> * Signal<in
 /// Loads <c>signalKeys</c> from <c>snapshot</c>, builds a graph over the session's journal wrapper, logs every value of
 /// <c>a</c>, runs <c>Persist.replay mode</c> over <c>entries</c>, and returns the log, <c>b</c> and the new journal.
 /// </summary>
-let private restored (mode: ReplayMode) (snapshot: IStateStore) (entries: JournalEntry list) =
+let private restored (mode: ReplayMode) (snapshot: IStateStore) (entries: JournalEntry seq) =
     async {
         let journal = MemoryJournal "app"
         let! session = load snapshot signalKeys
@@ -287,6 +306,37 @@ let private replayTests (mode: ReplayMode) =
                 Expect.equal log [ 1; 2 ] "the snapshot's value, then the tail"
                 Expect.equal b 4 "the snapshot's value"
                 Expect.equal (inputs journal |> List.map _.Seq) [ 1 ] "the tail is recorded from Seq 1"
+            }
+
+            testCaseAsync "positioned replay preserves equal-sequence input order on a single enumeration"
+            <| async {
+                let! entries =
+                    recorded (MemoryStateStore ()) (fun _ (a, _) ->
+                        a.Value <- 1
+                        a.Value <- 2
+                        a.Value <- 3)
+
+                match inputs entries with
+                | [ first; second; third ] ->
+                    let tied = { third with Seq = second.Seq }
+
+                    for order in [ [ first; second; tied ]; [ second; first; tied ] ] do
+                        let prefix = MemoryStateStore ()
+                        let! _ = recorded prefix (fun _ (a, _) -> a.Value <- 1)
+                        let mutable consumed = false
+
+                        let once =
+                            seq {
+                                if consumed then
+                                    failtest "journal enumerated twice"
+
+                                consumed <- true
+                                yield! order
+                            }
+
+                        let! _, _, replayed = restored mode prefix once
+                        Expect.equal (inputs replayed |> List.map _.Payload) [ second.Payload; tied.Payload ] "tied entries retain their input order"
+                | _ -> failtest "expected three recorded inputs"
             }
 
             testCaseAsync "entries without the stored position raise ArgumentException naming it"

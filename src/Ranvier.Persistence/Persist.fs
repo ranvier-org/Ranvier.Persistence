@@ -85,7 +85,7 @@ module internal PersistFrames =
                     match Int32.TryParse (payload.Substring (index, colon - index)) with
                     | true, length when
                         length >= 0
-                        && colon + 1 + length <= payload.Length
+                        && length <= payload.Length - (colon + 1)
                         ->
                         length
                     | _ -> -1
@@ -946,30 +946,43 @@ module Persist =
         match session.Position with
         | None -> Journal.replay mode graph entries
         | Some position ->
-            let sorted =
-                entries
-                |> Seq.sortBy (fun entry -> entry.Seq)
-                |> Array.ofSeq
+            let sorted = Seq.toArray entries
+            let mutable i = 1
 
-            if
-                not (
-                    sorted
-                    |> Array.exists (fun entry ->
-                        entry.Seq = position
-                        && entry.Kind <> JournalEntryKind.Flush)
-                )
-            then
+            while i < sorted.Length
+                  && sorted[i - 1].Seq <= sorted[i].Seq do
+                i <- i + 1
+
+            if i < sorted.Length then
+                sorted
+                |> Seq.sortBy (fun entry -> entry.Seq)
+                |> Seq.iteri (fun index entry -> sorted[index] <- entry)
+
+            let mutable tailStart = 0
+            let mutable hasPosition = false
+
+            while tailStart < sorted.Length
+                  && sorted[tailStart].Seq <= position do
+                let entry = sorted[tailStart]
+
+                if
+                    entry.Seq = position
+                    && entry.Kind <> JournalEntryKind.Flush
+                then
+                    hasPosition <- true
+
+                tailStart <- tailStart + 1
+
+            if not hasPosition then
                 invalidArg
                     (nameof entries)
                     ("The entries hold no input at the snapshot's position "
                      + string position
                      + "; pass the journal of the graph that saved the snapshot.")
 
-            let tail =
-                sorted
-                |> Array.filter (fun entry -> entry.Seq > position)
+            for index = tailStart to sorted.Length - 1 do
+                let entry = sorted[index]
 
-            for entry in tail do
                 match entry.Origin with
                 | JournalOrigin.Produced (0, _, _) when entry.Kind <> JournalEntryKind.Flush ->
                     raise (
@@ -990,37 +1003,41 @@ module Persist =
                     work = "work"
                     || work.StartsWith ("work \"", StringComparison.Ordinal))
 
-            if setupWorks.Length > 0 then
-                match
-                    tail
-                    |> Array.tryFind (fun entry ->
-                        match entry.Origin with
-                        | JournalOrigin.Produced (started, _, _) ->
-                            started <= position
-                            && entry.Kind <> JournalEntryKind.Flush
-                        | _ -> false)
-                with
-                | Some entry ->
-                    raise (
-                        JournalReplayException (
-                            entry.Seq,
-                            entry.Key,
-                            entry.PayloadType,
-                            "the entry is an input of work started at or before the snapshot's position "
-                            + string position
-                            + ", and the restored graph started setup work ["
-                            + String.Join (", ", setupWorks)
-                            + "], which can produce it again; a restore applies such an input on a graph whose setup work is effects alone"
-                        )
-                    )
-                | None -> ()
+            for index = tailStart to sorted.Length - 1 do
+                let entry = sorted[index]
 
-            tail
-            |> Array.map (fun entry ->
                 match entry.Origin with
                 | JournalOrigin.Produced (started, _, _) when started <= position ->
-                    { entry with
-                        Origin = JournalOrigin.External
-                    }
-                | _ -> entry)
-            |> Journal.replay mode graph
+                    if
+                        setupWorks.Length > 0
+                        && entry.Kind <> JournalEntryKind.Flush
+                    then
+                        raise (
+                            JournalReplayException (
+                                entry.Seq,
+                                entry.Key,
+                                entry.PayloadType,
+                                "the entry is an input of work started at or before the snapshot's position "
+                                + string position
+                                + ", and the restored graph started setup work ["
+                                + String.Join (", ", setupWorks)
+                                + "], which can produce it again; a restore applies such an input on a graph whose setup work is effects alone"
+                            )
+                        )
+
+                    sorted[index] <-
+                        { entry with
+                            Origin = JournalOrigin.External
+                        }
+                | _ -> ()
+
+            let tail: JournalEntry seq =
+#if FABLE_COMPILER
+                seq {
+                    for index = tailStart to sorted.Length - 1 do
+                        yield sorted[index]
+                }
+#else
+                ArraySegment<JournalEntry>(sorted, tailStart, sorted.Length - tailStart)
+#endif
+            Journal.replay mode graph tail
