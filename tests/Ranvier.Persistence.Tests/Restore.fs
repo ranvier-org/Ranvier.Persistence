@@ -604,7 +604,7 @@ let private propertyTests =
                     for ops, cut in seededCases 197 80 do
                         do! restoreMatches mode ops cut
                 }
-#if !FABLE_COMPILER
+#if EXPECTO_FSCHECK
                 testPropertyWithConfig
                     { FsCheckConfig.defaultConfig with
                         maxTest = 200

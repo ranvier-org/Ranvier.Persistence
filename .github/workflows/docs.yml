@@ -29,8 +29,9 @@ jobs:
           # without this the build fails before any test runs.
           dotnet-version: '10.0.x'
       # Generate the documentation files
+      - uses: ./.github/actions/cache-build
       - name: Generate the documentation
-        run: dotnet fsi build.fsx -- docs
+        run: ./build.sh docs
       # Upload the static files
       - name: Upload documentation
         uses: actions/upload-pages-artifact@v5

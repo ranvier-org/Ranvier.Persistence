@@ -28,7 +28,9 @@ let all =
             testList "Durability.fs" [ Ranvier.Persistence.Tests.Durability.tests ]
             testList "Collections.fs" [ Ranvier.Persistence.Tests.Collections.tests ]
             testList "Position.fs" [ Ranvier.Persistence.Tests.Position.tests ]
+#if FABLE_COMPILER
             testList "LocalStorage.fs" [ Ranvier.Persistence.Tests.LocalStorage.tests ]
+#endif
         ]
 
 Mocha.runTests all |> ignore
