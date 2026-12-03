@@ -1,5 +1,10 @@
 # Ranvier.Persistence
 
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
 Keyed persisted inputs for [Ranvier](https://github.com/ranvier-org/Ranvier) graphs: signals and keyed collections
 restored from an `IStateStore` across a restart or a page reload, with in-memory, file, localStorage, PostgreSQL
 (Marten) and KurrentDB stores.
@@ -31,11 +36,12 @@ See the [library guide](src/Ranvier.Persistence/README.md) and the [contributor 
 
 ## Setup and checks
 
-Install .NET 10 and Node.js 22 or later. All workflows run through Partas.Build:
+Install .NET 10 and Node.js 22 or later. Run the workflows through the repository's native Build
+command.
 
 ```powershell
-rtk dotnet fsi build.fsx -- dev setup
-rtk dotnet fsi build.fsx -- ci
+rtk ./build.sh dev setup
+rtk ./build.sh ci
 ```
 
 `ci` restores dependencies, checks formatting, builds, runs the checks that need no database and packs the
@@ -44,10 +50,10 @@ untraced and traced packages. It uploads nothing.
 Individual CI shards:
 
 ```powershell
-rtk dotnet fsi build.fsx -- test --group dotnet     # the persistence suite, untraced and traced
-rtk dotnet fsi build.fsx -- test --group fable      # the suite compiled with fickl, run under Mocha
-rtk dotnet fsi build.fsx -- test --group aot        # NativeAOT publish and smoke run, untraced and traced
-rtk dotnet fsi build.fsx -- test --group services   # Marten, KurrentDB and Equinox suites (need databases)
+rtk ./build.sh test --group dotnet     # the persistence suite, untraced and traced
+rtk ./build.sh test --group fable      # the suite compiled with fickl, run under Mocha
+rtk ./build.sh test --group aot        # NativeAOT publish and smoke run, untraced and traced
+rtk ./build.sh test --group services   # Marten, KurrentDB and Equinox suites (need databases)
 ```
 
 Bare `test` runs `dotnet`, `fable` and `aot`. The database groups (`marten`, `kurrentdb`, `equinox`, or all three
@@ -58,8 +64,8 @@ containers. Other commands are `build`, `format`, `format --dry-format`, `pack`,
 ## Working across repositories
 
 ```powershell
-rtk dotnet fsi build.fsx -- dev local
-rtk dotnet fsi build.fsx -- test
+rtk ./build.sh dev local
+rtk ./build.sh test
 ```
 
 `dev local` uses `../Ranvier`, cloning it only if the directory is missing, and writes the ignored

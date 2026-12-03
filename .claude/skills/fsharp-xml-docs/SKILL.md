@@ -26,8 +26,10 @@ skill directory.
 **First turn after reading this file.** Send one message holding all of these in parallel, since
 none depends on another: Read the references for your task. Write or fix: Read each input file,
 and `mkdir -p` + `cp` it to its output path when the result goes elsewhere (`cp` keeps BOM and
-CRLF; do not check them with `file`). Fix: also run `audit.fsx --compiler` on the inputs. Audit:
-run `audit.fsx --compiler` and Read the sources and any `<include>`d xmldoc file (see Auditing
+CRLF; do not check them with `file` ). Fix: also run `./build.sh audit-xml-docs --compiler` on the
+inputs. Audit:
+run `./build.sh audit-xml-docs --compiler` and Read the sources and any `<include>` d xmldoc file
+(see Auditing
 for large scopes). The next turn should be edits or the report.
 
 ## Shape
@@ -181,19 +183,18 @@ and line alongside the script's findings. When the report goes to a file, the fi
 counts by severity and points to the file; it does not restate the findings.
 
 With a SageFs session, load the audit in-process instead (sub-second re-runs): see
-`references/sagefs.md`. Otherwise use the CLI (`<skill dir>` is the directory holding this file):
+`references/sagefs.md`. Run the CLI from the repository root.
 
 ```shell
-dotnet fsi <skill dir>/scripts/audit.fsx --compiler <file-or-dir>...
-dotnet fsi <skill dir>/scripts/audit.fsx --check <file-or-dir>...   # exit 1 on any finding
-dotnet fsi <skill dir>/scripts/audit.fsx --docs <file-or-dir>...    # list docs with their declarations
-dotnet fsi <skill dir>/scripts/audit.fsx --compiler --against <original> <edited>
+./build.sh audit-xml-docs --compiler <file-or-dir>...
+./build.sh audit-xml-docs --check <file-or-dir>...   # exit 1 on any finding
+./build.sh audit-xml-docs --docs <file-or-dir>...    # list docs with their declarations
+./build.sh audit-xml-docs --compiler --against <original> <edited>
 ```
 
 `--docs` replaces the audit; run it as a separate command. `--against` reports `code-removed`
 and `code-added` for any non-`///` line that differs (BOM, line endings and blank lines
-ignored), else prints `comment-only`. The script uses the running SDK's own
-FSharp.Compiler.Service (.NET 10 or 11), so there is no restore.
+ignored), else prints `comment-only`. The audit uses FSharp.Compiler.Service from the selected SDK.
 
 ### Generated docs are out of scope
 

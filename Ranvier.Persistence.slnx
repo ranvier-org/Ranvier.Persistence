@@ -12,7 +12,8 @@
     <File Path="package.json" />
   </Folder>
   <Folder Name="/Build/">
-    <File Path="build.fsx" />
+    <Project Path="Build/Build.fsproj" />
+    <Project Path="Build/Audit/Audit.fsproj" />
   </Folder>
   <Folder Name="/src/">
     <File Path="src/Directory.Build.props" />

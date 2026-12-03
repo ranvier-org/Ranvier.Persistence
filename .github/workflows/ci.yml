@@ -39,8 +39,9 @@ jobs:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ matrix.group }}-${{ hashFiles('**/*.fsproj', '**/Directory.Build.*', 'nuget.config', '.config/dotnet-tools.json') }}
           restore-keys: nuget-${{ runner.os }}-${{ matrix.group }}-
+      - uses: ./.github/actions/cache-build
       - name: Run the same checks as local development
-        run: dotnet fsi build.fsx -- test --group ${{ matrix.group }}
+        run: ./build.sh test --group ${{ matrix.group }}
 
   marten:
     name: Marten store adapter
@@ -68,8 +69,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: ./.github/actions/cache-build
       - name: Test the adapter against PostgreSQL, untraced and traced
-        run: dotnet fsi build.fsx -- test --group marten
+        run: ./build.sh test --group marten
 
   kurrentdb:
     name: KurrentDB store adapter
@@ -97,8 +99,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: ./.github/actions/cache-build
       - name: Test the adapter against KurrentDB, untraced and traced
-        run: dotnet fsi build.fsx -- test --group kurrentdb
+        run: ./build.sh test --group kurrentdb
 
   equinox:
     name: Equinox FsCodec sample
@@ -126,8 +129,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: ./.github/actions/cache-build
       - name: Test the sample and run the persisted signal round trips, untraced and traced
-        run: dotnet fsi build.fsx -- test --group equinox
+        run: ./build.sh test --group equinox
 
   packages:
     name: Packages
@@ -143,8 +147,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - uses: ./.github/actions/cache-build
       - name: Pack untraced and traced packages with Fable sources and check them
-        run: dotnet fsi build.fsx -- pack
+        run: ./build.sh pack
       - uses: actions/upload-artifact@v7
         with:
           name: nuget-packages
@@ -161,8 +166,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - run: dotnet fsi build.fsx -- tools
-      - run: dotnet fsi build.fsx -- format --dry-format --quick
+      - uses: ./.github/actions/cache-build
+      - run: ./build.sh tools
+      - run: ./build.sh format --dry-format --quick
 
   result:
     name: CI result

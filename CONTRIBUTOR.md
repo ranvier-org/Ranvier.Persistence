@@ -29,13 +29,18 @@ every commit that reaches the release branch must follow the convention too.
 
 ## Before opening a pull request
 
-Use `dotnet fsi build.fsx -- dev setup` to restore the pinned tools, projects and npm
-dependencies. Run `dotnet fsi build.fsx -- ci` for the local equivalent of the CI gates
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
+Use `./build.sh dev setup` to restore the pinned tools, projects and npm
+dependencies. Run `./build.sh ci` for the local equivalent of the CI gates
 that need no database. Individual checks use `test --group dotnet`, `fable` or `aot`;
 bare `test` runs all three.
 
 For changes spanning this repository and Ranvier, use
-`dotnet fsi build.fsx -- dev local [--ranvier-root <path>]`. This clones a missing
+`./build.sh dev local [--ranvier-root <path>]`. This clones a missing
 sibling checkout and enables project references using ignored `Local.Build.props`.
 Existing checkouts are preserved. `dev packages` returns to pinned package references.
 Open both repositories in your IDE when editing them together; commit and submit
@@ -44,7 +49,7 @@ each repository's changes separately. CI uses packages.
 Install the .NET SDK selected by `global.json` and Node.js 22 or later. The `aot` group
 needs the NativeAOT prerequisites of your platform (clang on Linux, the MSVC build tools
 with `vswhere.exe` on `PATH` on Windows). Restore the pinned local tools with
-`dotnet fsi build.fsx -- tools`.
+`./build.sh tools`.
 
 Use the build CLI's `format` command to apply Fantomas formatting, then
 `format --dry-format` to check it. CI checks formatting without rewriting files.
@@ -60,7 +65,7 @@ docker run -d --rm --name ranvier-kurrentdb -e KURRENTDB_INSECURE=true -e KURREN
 $env:RANVIER_MARTEN_CONNECTION = 'Host=localhost;Port=5432;Database=ranvier;Username=postgres;Password=ranvier-tests'
 $env:RANVIER_KURRENTDB_CONNECTION = 'kurrentdb://localhost:2113?tls=false'
 $env:RANVIER_EQUINOX_CONNECTION = 'esdb://localhost:2113?tls=false'
-dotnet fsi build.fsx -- test --group services
+./build.sh test --group services
 ```
 
 Each suite runs untraced and traced; the Equinox group also runs the sample's persisted

@@ -2,10 +2,15 @@
 
 ## Repository
 
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
 Ranvier.Persistence holds the persistence library and its database adapters, extracted from the
 [Ranvier](https://github.com/ranvier-org/Ranvier) monorepo. The core packages (`Ranvier`, `Ranvier.Wire`,
 `Ranvier.Elmish`) are pinned NuGet dependencies, set by the `Ranvier*Version` properties in
-`Directory.Build.props`. `dotnet fsi build.fsx -- dev local` switches them to project references into a sibling
+`Directory.Build.props`. `./build.sh dev local` switches them to project references into a sibling
 `../Ranvier` checkout; `dev packages` switches back.
 
 - `src/Ranvier.Persistence`: the library, packed with its Fable sources.
@@ -18,7 +23,8 @@ Ranvier.Persistence holds the persistence library and its database adapters, ext
 - `tests/Ranvier.Persistence.AotSmoke`: a NativeAOT publish over the library and the core assemblies.
 
 Every package also packs as `<PackageId>.Traced` with `-p:RanvierTrace=true`, against the traced core packages.
-Debug builds are traced by default. Run every check through `build.fsx`; `test --group` names a CI shard.
+Debug builds are traced by default. Run every check through `./build.sh`; `test --group` names a CI
+shard.
 
 Follow `.claude/rules/comments.md` for comments.
 
@@ -29,7 +35,7 @@ If it is not setup in your environment, ask your USER for permission to set it u
 
 For `///` XML documentation comments, read the `fsharp-xml-docs` skill
 (`.claude/skills/fsharp-xml-docs/SKILL.md`) before writing, reviewing or fixing them. It covers the
-tag set and ships an audit script (`scripts/audit.fsx`) for FS3390 and convention checks.
+tag set and provides `./build.sh audit-xml-docs` for FS3390 and convention checks.
 
 ## F# semantics — use `fslangmcp`, not grep
 
@@ -95,8 +101,8 @@ If your environment doesn't have it, ask your USER for permission to set it up.
 - **Anything that starts a process.** Code compiled into the project that uses `use` inside
   `task { }` fails in a session with `MissingMethodException: TaskBuilderBase.Using`: the session
   loads the SDK's `FSharp.Core`, and the project was compiled against the NuGet one
-  ([SageFs#141](https://github.com/WillEhrendreich/SageFs/issues/141)). Partas.Build's process
-  runner is written that way, so a `run` step fails in the REPL and passes under `dotnet`.
+  ([SageFs#141](https://github.com/WillEhrendreich/SageFs/issues/141)). Run process-backed stages
+  through the build CLI.
 - **Tests that locate files.** `AppContext.BaseDirectory` is SageFs's host directory in a session,
   and `Assembly.Location` is a shadow copy
   ([SageFs#142](https://github.com/WillEhrendreich/SageFs/issues/142)). A helper that walks up to
