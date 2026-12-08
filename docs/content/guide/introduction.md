@@ -10,7 +10,7 @@ dotnet add package Ranvier.Persistence --version 0.1.1
 ```
 
 `Ranvier.Persistence` targets .NET 10 and .NET Standard 2.1, and ships its sources for Fable. It depends on the
-core [Ranvier](https://github.com/ranvier-org/Ranvier) and `Ranvier.Wire` packages.
+core [Ranvier](https://github.com/ranvier-org/Ranvier.NET) and `Ranvier.Wire` packages.
 
 The database adapters target .NET 10:
 

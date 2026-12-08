@@ -3,13 +3,13 @@
 
     <PropertyGroup>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <RepositoryUrl>https://github.com/ranvier-org/Ranvier.Persistence</RepositoryUrl>
+        <RepositoryUrl>https://github.com/ranvier-org/Ranvier.Persistence.NET</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <Authors>shayanhabibi</Authors>
         <Copyright>Copyright (c) 2026 Shayan Habibi</Copyright>
         <PackageIcon>ranvier-icon.png</PackageIcon>
-        <PackageProjectUrl>https://ranvier-org.github.io/Ranvier.Persistence/</PackageProjectUrl>
+        <PackageProjectUrl>https://ranvier-org.github.io/Ranvier.Persistence.NET/</PackageProjectUrl>
         <PackageReleaseNotes>Pre-1.0 release. The API may change before 1.0.</PackageReleaseNotes>
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>

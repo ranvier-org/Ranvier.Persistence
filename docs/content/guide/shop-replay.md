@@ -9,8 +9,8 @@ raising the total from **$67.50 to $76.50**. Capture the incident in an untraced
 reproduce it in a traced Debug build with **zero live service calls**.
 
 The runnable example lives in
-[Ranvier.Examples](https://github.com/shayanhabibi/Ranvier.Examples/tree/1e26a146650c0b9b05805b5e6a9d2d564cc01e61/src/Ranvier.Examples.ShopReplay).
-Its [walkthrough](https://github.com/shayanhabibi/Ranvier.Examples/blob/1e26a146650c0b9b05805b5e6a9d2d564cc01e61/docs/workflows/shop-replay.md)
+[Ranvier.Examples](https://github.com/ranvier-org/Ranvier.Examples.NET/tree/1e26a146650c0b9b05805b5e6a9d2d564cc01e61/src/Ranvier.Examples.ShopReplay).
+Its [walkthrough](https://github.com/ranvier-org/Ranvier.Examples.NET/blob/1e26a146650c0b9b05805b5e6a9d2d564cc01e61/docs/workflows/shop-replay.md)
 covers the saved files, async gateway and verification checks.
 
 ![An untraced shop saves a checkpoint and input journal; traced replay reproduces the receipt and explains its cause.](/Ranvier.Persistence/diagrams/shop-replay.svg)
@@ -20,7 +20,7 @@ covers the saved files, async gateway and verification checks.
 Install the .NET 10 SDK. Check out the example revision and its pinned Ranvier source:
 
 ```shell
-git clone https://github.com/shayanhabibi/Ranvier.Examples.git
+git clone https://github.com/ranvier-org/Ranvier.Examples.NET.git
 cd Ranvier.Examples
 git checkout 1e26a146650c0b9b05805b5e6a9d2d564cc01e61
 git submodule update --init --recursive
@@ -49,8 +49,8 @@ reliably. This is an application race demonstrated in a production build; both b
 Three APIs cooperate:
 
 - [Persistence](persistence.md) saves the cart and the checkpoint's journal position.
-- The [input journal](https://ranvier-org.github.io/Ranvier/guide/journal/) records cart edits, async results or failures, and flush boundaries.
-- [Tracing](https://ranvier-org.github.io/Ranvier/guide/tracing/) explains the computations in the development replay.
+- The [input journal](https://ranvier-org.github.io/Ranvier.NET/guide/journal/) records cart edits, async results or failures, and flush boundaries.
+- [Tracing](https://ranvier-org.github.io/Ranvier.NET/guide/tracing/) explains the computations in the development replay.
 
 The checkpoint precedes both requests. Restoring it creates the same pending source. Replaying the cart
 edits reconstructs the request sequence, and the journal supplies the recorded outcomes in their original

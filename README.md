@@ -5,21 +5,21 @@ The first invocation needs Python, the .NET SDK, and the platform's NativeAOT to
 Subsequent invocations reuse the native command until its inputs change.
 Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
 
-Keyed persisted inputs for [Ranvier](https://github.com/ranvier-org/Ranvier) graphs: signals and keyed collections
+Keyed persisted inputs for [Ranvier](https://github.com/ranvier-org/Ranvier.NET) graphs: signals and keyed collections
 restored from an `IStateStore` across a restart or a page reload, with in-memory, file, localStorage, PostgreSQL
 (Marten) and KurrentDB stores.
 
-[Repository](https://github.com/ranvier-org/Ranvier.Persistence) · [Documentation](https://ranvier-org.github.io/Ranvier.Persistence/)
+[Repository](https://github.com/ranvier-org/Ranvier.Persistence.NET) · [Documentation](https://ranvier-org.github.io/Ranvier.Persistence.NET/)
 
 The persistence projects, tests and checks were extracted from the Ranvier monorepo. The core packages are pinned,
 so this repository builds independently; a sibling checkout is supported for coordinated development.
 
 ## The Ranvier family
 
-- [Ranvier](https://github.com/ranvier-org/Ranvier): the reactive core, `Ranvier.Wire` and `Ranvier.Elmish`
-  ([documentation](https://ranvier-org.github.io/Ranvier/)).
-- [Ranvier.View](https://github.com/ranvier-org/Ranvier.View): the view layer.
-- [Ranvier.Css](https://github.com/ranvier-org/Ranvier.Css): typed CSS and generated bindings.
+- [Ranvier](https://github.com/ranvier-org/Ranvier.NET): the reactive core, `Ranvier.Wire` and `Ranvier.Elmish`
+  ([documentation](https://ranvier-org.github.io/Ranvier.NET/)).
+- [Ranvier.View](https://github.com/ranvier-org/Ranvier.View.NET): the view layer.
+- [Ranvier.Css](https://github.com/ranvier-org/Ranvier.Css.NET): typed CSS and generated bindings.
 
 ## Packages
 

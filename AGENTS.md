@@ -8,7 +8,7 @@ Subsequent invocations reuse the native command until its inputs change.
 Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
 
 Ranvier.Persistence holds the persistence library and its database adapters, extracted from the
-[Ranvier](https://github.com/ranvier-org/Ranvier) monorepo. The core packages (`Ranvier`, `Ranvier.Wire`,
+[Ranvier](https://github.com/ranvier-org/Ranvier.NET) monorepo. The core packages (`Ranvier`, `Ranvier.Wire`,
 `Ranvier.Elmish`) are pinned NuGet dependencies, set by the `Ranvier*Version` properties in
 `Directory.Build.props`. `./build.sh dev local` switches them to project references into a sibling
 `../Ranvier` checkout; `dev packages` switches back.
