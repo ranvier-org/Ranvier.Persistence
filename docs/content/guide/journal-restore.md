@@ -3,8 +3,8 @@ title: Restore from a journal
 order: 31
 ---
 
-Restores build on the core library's [journal](https://ranvier-org.github.io/Ranvier/guide/journal/) and its
-[replay modes](https://ranvier-org.github.io/Ranvier/guide/journal/#replay).
+Restores build on the core library's [journal](https://ranvier-org.github.io/Ranvier.NET/guide/journal/) and its
+[replay modes](https://ranvier-org.github.io/Ranvier.NET/guide/journal/#replay).
 
 A restore rebuilds a graph from a stored-state snapshot and replays the journal entries recorded
 after it. The snapshot is the store of a persist session from

@@ -13,9 +13,9 @@ let theme =
     |> Theme.navbarEnd
         [ // NavbarDynamicWidget Search.trigger
             NavbarDynamicWidget (Versions.switcher (Versions.versions versions Versions.defaults))
-            NavbarIcon ("GitHub", "https://github.com/ranvier-org/Ranvier.Persistence", Icons.github)
+            NavbarIcon ("GitHub", "https://github.com/ranvier-org/Ranvier.Persistence.NET", Icons.github)
         ]
-    |> Theme.editUrl "https://github.com/ranvier-org/Ranvier.Persistence/edit/main/docs"
+    |> Theme.editUrl "https://github.com/ranvier-org/Ranvier.Persistence.NET/edit/main/docs"
     |> Theme.footer (Html.p [ Html.text "Built with Nacara" ])
 
 let site =

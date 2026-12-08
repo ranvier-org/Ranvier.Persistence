@@ -48,7 +48,7 @@ task {
 A key is declared once, with its codec, and passed to the load. `loadAsync` decodes every declared
 key before the graph exists, so a record that cannot be restored fails the load, not the first read.
 
-A persist codec is the journal's `JournalCodec<'T>` (see [Keys and codecs](https://ranvier-org.github.io/Ranvier/guide/journal/#keys-and-codecs))
+A persist codec is the journal's `JournalCodec<'T>` (see [Keys and codecs](https://ranvier-org.github.io/Ranvier.NET/guide/journal/#keys-and-codecs))
 plus ordered migrations. A journaled, persisted signal uses one codec value for both. A Ranvier.Wire
 codec adapts as the journal guide shows:
 
@@ -235,4 +235,4 @@ and no effect observes the fallback before the stored value.
 
 The trace dump is not a persistence format. It describes a traced build's graph for inspection, it
 changes between releases, and an untraced build has none. Persist inputs with this package, and
-record them with the [input journal](https://ranvier-org.github.io/Ranvier/guide/journal/).
+record them with the [input journal](https://ranvier-org.github.io/Ranvier.NET/guide/journal/).
